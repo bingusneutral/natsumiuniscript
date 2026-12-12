@@ -691,8 +691,26 @@ Options.Visible = true
 
 if Player.Character then
     task.spawn(UpdateCharacter, Player.Character)
+
+    local Uniform = Player.Character:WaitForChild("Uniform", 15)
+    local Shirt = Uniform and Uniform:FindFirstChild("Shirt")
+
+    if Shirt then
+        Shirt:GetPropertyChangedSignal("Color"):Connect(function()
+            task.spawn(UpdateCharacter, Player.Character)
+        end)
+    end
 end
 
 Player.CharacterAdded:Connect(function(Character)
     UpdateCharacter(Character)
+
+    local Uniform = Player.Character:WaitForChild("Uniform", 15)
+    local Shirt = Uniform and Uniform:FindFirstChild("Shirt")
+
+    if Shirt then
+        Shirt:GetPropertyChangedSignal("Color"):Connect(function()
+            UpdateCharacter(Character)
+        end)
+    end
 end)
