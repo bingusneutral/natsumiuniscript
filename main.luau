@@ -367,17 +367,7 @@ local function UpdateColorDisplay()
 
     Display.BackgroundColor3 = Color
     Display.Text = ""
-
-    local Option = Options:FindFirstChild(SelectedChanger)
-    local ColorButton = Option and Option:FindFirstChild("ColorBtn")
-
-    if ColorButton then
-        ColorButton.BackgroundColor3 = Color
-        ColorButton.ImageColor3 = Color
-    end
 end
-
-
 
 local function SetSliderValue(Channel, Value)
     Value = math.clamp(Value, 0, 1)
